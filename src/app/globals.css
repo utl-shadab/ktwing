@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Palette (Constants) */
+  --luxury-black: #050505;
+  --luxury-charcoal: #0F0F0F;
+  /* --luxury-gold: #C6A87C; */
+  --luxury-gold: #F1E100;
+  --kabaddi-red: #8B0000;
+  --energy-orange: #FF5E1A;
+
+  /* Light Mode Defaults */
+  --background: #F8F8F8;
+  --foreground: #1A1A1A;
+
+  /* Fonts */
+  --font-manrope: 'Manrope', sans-serif;
+  --font-syne: 'Syne', sans-serif;
+
+  --footer-height: 0px;
+}
+
+.dark {
+  /* Dark Mode Overrides */
+  --background: var(--luxury-black);
+  --foreground: #F2F2F2;
 }
 
 @theme inline {
+  --color-luxury-black: var(--luxury-black);
+  --color-luxury-charcoal: var(--luxury-charcoal);
+  --color-luxury-gold: var(--luxury-gold);
+  --color-kabaddi-red: var(--kabaddi-red);
+  --color-energy-orange: var(--energy-orange);
+
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-syne);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Mobile Safe Areas */
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 20px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .pb-safe {
+    padding-bottom: var(--safe-area-inset-bottom);
+  }
+
+  .h-safe {
+    height: calc(100vh - var(--safe-area-inset-bottom));
+  }
+
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .no-scroll {
+    overflow: hidden;
+    height: 100vh;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lenis Recommended Styles */
+html.lenis,
+body.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Scrollbar Hide */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+button,
+link,
+a {
+  cursor: pointer;
 }
